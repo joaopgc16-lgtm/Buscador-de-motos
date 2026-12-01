@@ -1,12 +1,21 @@
 import { useEffect, useRef } from 'react'
 import { User, Settings, LogOut } from 'lucide-react'
+import type { Usuario } from '../tipos'
+
+type Props = {
+  on: Usuario | null
+  avatar: boolean
+  setAvatar: (aberto: boolean) => void
+  logout: () => void
+}
 
 const itemMenu =
   'flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-[#8a8fa8] transition-colors duration-150 hover:bg-[#1e2133] hover:text-[#f0f0f5] focus:outline-none focus-visible:bg-[#1e2133] focus-visible:text-[#f0f0f5] focus-visible:ring-2 focus-visible:ring-pink-600/50 sm:min-h-10'
 
-function Avatar({ on, avatar, setAvatar, logout }) {
-  const raizRef = useRef(null)
-  const botaoRef = useRef(null)
+function Avatar({ on, avatar, setAvatar, logout }: Props) {
+  
+  const raizRef = useRef<HTMLDivElement>(null)
+  const botaoRef = useRef<HTMLButtonElement>(null)
 
   const nome = on?.usuario?.trim() || 'Usuário'
   const inicial = nome.charAt(0).toUpperCase()
@@ -15,13 +24,14 @@ function Avatar({ on, avatar, setAvatar, logout }) {
   useEffect(() => {
     if (!avatar) return
 
-    function aoClicarFora(e) {
-      if (raizRef.current && !raizRef.current.contains(e.target)) setAvatar(false)
-    }
-    function aoTeclar(e) {
+    function aoClicarFora(e: PointerEvent) {
+  if (raizRef.current && !raizRef.current.contains(e.target as Node)) setAvatar(false)
+}
+function aoTeclar(e: KeyboardEvent)
+    {
       if (e.key === 'Escape') {
         setAvatar(false)
-        botaoRef.current?.focus()
+        
       }
     }
 
